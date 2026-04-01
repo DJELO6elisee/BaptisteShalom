@@ -1,0 +1,30 @@
+# Fichiers d'environnement
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Fichiers de configuration sensibles
+config/database.js
+config/emailConfig.js
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dépendances
+node_modules/
+
+# Fichiers temporaires
+*.tmp
+*.temp
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+
+# Fichiers système
+.DS_Store
+Thumbs.db

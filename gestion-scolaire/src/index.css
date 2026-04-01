@@ -1,0 +1,182 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+
+/* Styles génériques pour l'impression (rapports, bulletins, etc.) */
+
+/* Forcer le format A4 portrait avec marges minimales pour maximiser la zone imprimable */
+@page {
+    size: A4 portrait;
+    margin: 5mm;
+}
+
+@media print {
+    /* Masquer tout, puis ne montrer que le conteneur d'impression */
+    body * {
+        visibility: hidden;
+    }
+
+    .print-content,
+    .print-content * {
+        visibility: visible;
+    }
+
+    /* Ne laisser en flux que .print-content pour éviter les pages vides */
+    body > *:not(.print-content) {
+        display: none !important;
+    }
+
+    /* Conteneur principal d'impression (bulletins, rapports, etc.) */
+    .print-content {
+        position: static;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+        padding: 0;
+        background: white;
+        color: black;
+    }
+
+    /* Ne pas imprimer le bouton d'impression intégré au bulletin */
+    .print-content [data-print-button] {
+        display: none !important;
+    }
+
+    /* Adapter réellement la mise en page du bulletin pour qu'il tienne sur une page A4 */
+    .print-content [data-bulletin-content] {
+        padding: 2px 6px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+        transform: scale(0.97);
+        transform-origin: top center;
+        overflow: visible !important;
+        overflow-x: visible !important;
+    }
+
+    /* Pas de barre de défilement à l'impression : tout en visible */
+    .print-content,
+    .print-content * {
+        overflow: visible !important;
+        overflow-x: visible !important;
+        -ms-overflow-style: none !important;
+        scrollbar-width: none !important;
+    }
+    .print-content::-webkit-scrollbar,
+    .print-content *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    .print-content [data-bulletin-content] .MuiTypography-root {
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+    }
+
+    .print-content [data-bulletin-content] .MuiTableCell-root {
+        padding: 2px 2px !important;
+        font-size: 9px !important;
+    }
+
+    .print-content [data-bulletin-content] .MuiDivider-root {
+        margin-top: 3px !important;
+        margin-bottom: 3px !important;
+    }
+
+    /* Pied de page minimal (devise, collège, date) pour tenir sur une seule page */
+    .print-content [data-bulletin-content] > .MuiDivider-root,
+    .print-content [data-bulletin-content] > .MuiTypography-root {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 1px !important;
+        padding-bottom: 1px !important;
+    }
+    .print-content [data-bulletin-content] > .MuiTypography-root {
+        font-size: 10px !important;
+    }
+
+    /* Moyenne trim. et rang : police plus petite pour ne pas déborder */
+    .print-content [data-bulletin-totaux-summary],
+    .print-content [data-bulletin-totaux-summary] .MuiTypography-root {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+    .print-content [data-bulletin-totaux-summary] .MuiBox-root {
+        flex-wrap: wrap !important;
+        min-width: 0 !important;
+    }
+
+    /* Assurer que les tableaux s'impriment correctement */
+    table {
+        page-break-inside: auto;
+    }
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+    /* Éviter les coupures de page dans les lignes de tableau */
+    thead {
+        display: table-header-group;
+    }
+    tfoot {
+        display: table-footer-group;
+    }
+    /* Styles pour les couleurs d'impression */
+    .print-content th {
+        background-color: #1976d2 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .print-content .overdue-high {
+        background-color: #ffcdd2 !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .print-content .overdue-medium {
+        background-color: #ffebee !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    /* Styles spécifiques pour le tableau d'impression */
+    .print-content table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
+    .print-content th,
+    .print-content td {
+        border: 1px solid #000 !important;
+        padding: 4px 2px !important;
+        font-size: 10px !important;
+        word-wrap: break-word !important;
+        white-space: normal !important;
+    }
+    .print-content th {
+        background-color: #1976d2 !important;
+        color: white !important;
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+    /* Assurer que toutes les colonnes sont visibles */
+    .print-content .MuiTableContainer-root {
+        overflow-x: visible !important;
+        width: 100% !important;
+    }
+    .print-content .MuiTable-root {
+        width: 100% !important;
+        min-width: auto !important;
+    }
+}
